@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-12-20T21:22:28.964708+00:00",
+    "status": "sucesso",
+    "periodos_validados": 4,
+    "camadas_reais": 12,
+    "camadas_templates": 4,
+    "total_alertas": 11,
+    "origem": "G:\\Meu Drive\\05_Drones_e_Capturas\\04_Projeto Assis_Business"
+  },
+  {
+    "timestamp": "2026-12-20T21:21:15.301688+00:00",
+    "status": "sucesso",
+    "periodos_validados": 4,
+    "camadas_reais": 12,
+    "camadas_templates": 4,
+    "total_alertas": 11,
+    "origem": "G:\\Meu Drive\\05_Drones_e_Capturas\\04_Projeto Assis_Business"
+  }
+]

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validação Espacial — GEOportal Projeto Assis Business</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; height: 100vh; display: flex; flex-direction: column; }
+    header { height: 52px; background: #0b1220; border-bottom: 1px solid #1e293b; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
+    header h1 { font-size: 15px; font-weight: 600; color: #f8fafc; }
+    header .badge { font-size: 11px; background: #064e3b; color: #6ee7b7; border: 1px solid #047857; padding: 3px 8px; border-radius: 999px; }
+    .main { flex: 1; display: flex; position: relative; overflow: hidden; }
+    aside { width: 310px; background: #111827; border-right: 1px solid #1e293b; padding: 14px; overflow-y: auto; font-size: 13px; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: #1e293b66; border: 1px solid #334155; border-radius: 8px; padding: 10px 12px; }
+    .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 8px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+    label.layer-item { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 3px 0; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.4); }
+    select, input[type="range"] { width: 100%; accent-color: #38bdf8; }
+    select { background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 6px 8px; border-radius: 6px; }
+    #map { flex: 1; height: 100%; }
+    #coords { position: absolute; bottom: 12px; right: 12px; background: rgba(15, 23, 42, 0.88); border: 1px solid #334155; padding: 6px 10px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #cbd5e1; pointer-events: none; z-index: 10; }
+    .meta { font-size: 11px; color: #94a3b8; line-height: 1.5; }
+    .meta strong { color: #e2e8f0; }
+    .maplibregl-popup-content { background: #0f172a; color: #f8fafc; border: 1px solid #334155; font-size: 12px; max-width: 280px; }
+    .maplibregl-popup-tip { border-top-color: #0f172a !important; }
+    button.fit-btn { width: 100%; padding: 7px 10px; border-radius: 6px; border: 1px solid #0284c7; background: #0369a1; color: #fff; font-weight: 600; font-size: 12px; cursor: pointer; }
+    button.fit-btn:hover { background: #0284c7; }
+    @media (max-width: 768px) { .main { flex-direction: column; } aside { width: 100%; height: 220px; border-right: none; border-bottom: 1px solid #1e293b; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>GEOportal — Projeto Assis Business (Validação Espacial Fase 1/2)</h1>
+    <span class="badge">Dados Reais • EPSG:31982 → EPSG:4326</span>
+  </header>
+
+  <div class="main">
+    <aside>
+      <div class="card">
+        <h2>Mapa Base</h2>
+        <select id="basemap-select">
+          <option value="satellite" selected>Satélite (Esri World Imagery)</option>
+          <option value="streets">Ruas (OpenStreetMap)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h2>Ortomosaico Real (2026-12-04)</h2>
+        <label class="layer-item">
+          <input type="checkbox" id="toggle-ortho" checked />
+          <span>ortomosaico_2026-12-04_web.png</span>
+        </label>
+        <div class="row" style="margin-top: 8px;">
+          <span style="font-size: 12px; color: #94a3b8;">Opacidade</span>
+          <span id="opacity-val" style="font-size: 12px; font-weight: 600;">90%</span>
+        </div>
+        <input type="range" id="ortho-opacity" min="0" max="100" value="90" />
+        <div class="meta" style="margin-top: 8px;">
+          Fonte: <strong>2026-12-04/ortofoto_final.tif</strong><br />
+          CRS original: <strong>EPSG:31982</strong> (GSD 2,60 cm/px)<br />
+          Web PNG: <strong>2048 × 1599 px</strong> (5,26 MB)
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Camadas GeoJSON Reais</h2>
+        <div id="layer-list"></div>
+      </div>
+
+      <button class="fit-btn" id="fit-btn">Enquadrar Área da Obra</button>
+
+      <div class="card">
+        <h2>Integridade Espacial</h2>
+        <div class="meta" id="manifest-info">Carregando manifesto...</div>
+      </div>
+    </aside>
+
+    <div id="map"></div>
+    <div id="coords">WGS 84: mova o cursor sobre o mapa</div>
+  </div>
+
+  <script>
+    const LAYERS_CONFIG = [
+      { id: "limite_levantamento", label: "Limite Levantamento (6,73 ha)", file: "limite_levantamento.geojson", type: "polygon", color: "#38bdf8", fillOpacity: 0.08, lineWidth: 2.5, visible: true },
+      { id: "limite_area_02", label: "Limite Área 02 (13.177 m²)", file: "limite_area_02.geojson", type: "polygon", color: "#facc15", fillOpacity: 0.14, lineWidth: 2.5, visible: true },
+      { id: "limite_area_escavacao", label: "Área de Escavação (7.197 m²)", file: "limite_area_escavacao.geojson", type: "polygon", color: "#f97316", fillOpacity: 0.22, lineWidth: 2, visible: true },
+      { id: "poligono_corte", label: "Polígono de Corte (9.013 m³)", file: "poligono_corte.geojson", type: "polygon", color: "#ef4444", fillOpacity: 0.22, lineWidth: 2, visible: false },
+      { id: "app_canal_30m", label: "APP Canal 30 m (11.428 m²)", file: "app_canal_30m.geojson", type: "polygon", color: "#22c55e", fillOpacity: 0.22, lineWidth: 2, visible: true },
+      { id: "leito_canal_4m", label: "Leito Canal 4 m (762 m²)", file: "leito_canal_4m.geojson", type: "polygon", color: "#06b6d4", fillOpacity: 0.35, lineWidth: 1.5, visible: true },
+      { id: "eixo_canal", label: "Eixo do Canal", file: "eixo_canal.geojson", type: "line", color: "#0ea5e9", lineWidth: 2.5, visible: true },
+      { id: "ponto_projeto", label: "Ponto do Projeto", file: "ponto_projeto.geojson", type: "point", color: "#ffffff", visible: true }
+    ];
+
+    async function init() {
+      const manifest = await fetch("./data/validation_manifest.json").then(r => r.json());
+      const raster = manifest.teste_raster_real;
+      const bounds = raster.bounds_wgs84;
+
+      document.getElementById("manifest-info").innerHTML =
+        `<strong>4 campanhas validadas</strong> (21/10 a 04/12/2026)<br/>` +
+        `Sobreposição comum: <strong>${manifest.intersecao_comum_utm22s.largura_m} m × ${manifest.intersecao_comum_utm22s.altura_m} m</strong> (~${manifest.intersecao_comum_utm22s.area_aprox_ha} ha)<br/>` +
+        `Camadas GeoJSON: <strong>${manifest.camadas_geojson_teste.length}</strong> (EPSG:4326)`;
+
+      const map = new maplibregl.Map({
+        container: "map",
+        style: {
+          version: 8,
+          sources: {
+            "basemap-satellite": {
+              type: "raster",
+              tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+              tileSize: 256,
+              attribution: "Esri World Imagery"
+            },
+            "basemap-streets": {
+              type: "raster",
+              tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+              tileSize: 256,
+              attribution: "© OpenStreetMap contributors"
+            }
+          },
+          layers: [
+            { id: "basemap-satellite-layer", type: "raster", source: "basemap-satellite" },
+            { id: "basemap-streets-layer", type: "raster", source: "basemap-streets", layout: { visibility: "none" } }
+          ]
+        },
+        center: [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2],
+        zoom: 16.5,
+        maxZoom: 21
+      });
+
+      map.addControl(new maplibregl.NavigationControl(), "top-right");
+      map.addControl(new maplibregl.FullscreenControl(), "top-right");
+      map.addControl(new maplibregl.ScaleControl({ maxWidth: 140, unit: "metric" }), "bottom-left");
+
+      map.on("mousemove", (e) => {
+        document.getElementById("coords").textContent =
+          `WGS 84: Lat ${e.lngLat.lat.toFixed(6)}°, Lon ${e.lngLat.lng.toFixed(6)}°`;
+      });
+
+      map.on("load", () => {
+        // Real georeferenced Web PNG
+        map.addSource("ortho-2026-12-04", {
+          type: "image",
+          url: `./data/${raster.arquivo_png}`,
+          coordinates: raster.maplibre_coordinates
+        });
+        map.addLayer({
+          id: "ortho-2026-12-04-layer",
+          type: "raster",
+          source: "ortho-2026-12-04",
+          paint: { "raster-opacity": 0.9, "raster-fade-duration": 0 }
+        });
+
+        const layerList = document.getElementById("layer-list");
+        const clickableIds = [];
+
+        for (const cfg of LAYERS_CONFIG) {
+          map.addSource(cfg.id, { type: "geojson", data: `./data/${cfg.file}` });
+          const vis = cfg.visible ? "visible" : "none";
+
+          if (cfg.type === "polygon") {
+            map.addLayer({
+              id: `${cfg.id}-fill`,
+              type: "fill",
+              source: cfg.id,
+              layout: { visibility: vis },
+              paint: { "fill-color": cfg.color, "fill-opacity": cfg.fillOpacity }
+            });
+            map.addLayer({
+              id: `${cfg.id}-line`,
+              type: "line",
+              source: cfg.id,
+              layout: { visibility: vis },
+              paint: { "line-color": cfg.color, "line-width": cfg.lineWidth }
+            });
+            clickableIds.push(`${cfg.id}-fill`);
+          } else if (cfg.type === "line") {
+            map.addLayer({
+              id: `${cfg.id}-line`,
+              type: "line",
+              source: cfg.id,
+              layout: { visibility: vis },
+              paint: { "line-color": cfg.color, "line-width": cfg.lineWidth }
+            });
+            clickableIds.push(`${cfg.id}-line`);
+          } else if (cfg.type === "point") {
+            map.addLayer({
+              id: `${cfg.id}-point`,
+              type: "circle",
+              source: cfg.id,
+              layout: { visibility: vis },
+              paint: { "circle-radius": 6, "circle-color": "#ef4444", "circle-stroke-width": 2, "circle-stroke-color": "#ffffff" }
+            });
+            clickableIds.push(`${cfg.id}-point`);
+          }
+
+          const lbl = document.createElement("label");
+          lbl.className = "layer-item";
+          lbl.innerHTML = `<input type="checkbox" ${cfg.visible ? "checked" : ""} data-layer="${cfg.id}" />` +
+            `<span class="swatch" style="background:${cfg.color}"></span><span>${cfg.label}</span>`;
+          lbl.querySelector("input").addEventListener("change", (ev) => {
+            const v = ev.target.checked ? "visible" : "none";
+            [`${cfg.id}-fill`, `${cfg.id}-line`, `${cfg.id}-point`].forEach((lid) => {
+              if (map.getLayer(lid)) map.setLayoutProperty(lid, "visibility", v);
+            });
+          });
+          layerList.appendChild(lbl);
+        }
+
+        // Fit map automatically to validated obra bounds
+        const fitSite = () => map.fitBounds([[bounds[0], bounds[1]], [bounds[2], bounds[3]]], { padding: 48, duration: 600 });
+        fitSite();
+        document.getElementById("fit-btn").addEventListener("click", fitSite);
+
+        // Basemap switch
+        document.getElementById("basemap-select").addEventListener("change", (e) => {
+          const isSat = e.target.value === "satellite";
+          map.setLayoutProperty("basemap-satellite-layer", "visibility", isSat ? "visible" : "none");
+          map.setLayoutProperty("basemap-streets-layer", "visibility", isSat ? "none" : "visible");
+        });
+
+        // Orthomosaic toggle + opacity
+        document.getElementById("toggle-ortho").addEventListener("change", (e) => {
+          map.setLayoutProperty("ortho-2026-12-04-layer", "visibility", e.target.checked ? "visible" : "none");
+        });
+        document.getElementById("ortho-opacity").addEventListener("input", (e) => {
+          const val = Number(e.target.value);
+          document.getElementById("opacity-val").textContent = `${val}%`;
+          map.setPaintProperty("ortho-2026-12-04-layer", "raster-opacity", val / 100);
+        });
+
+        // Feature popup with real attributes
+        map.on("click", (e) => {
+          const feats = map.queryRenderedFeatures(e.point, { layers: clickableIds.filter(id => map.getLayer(id)) });
+          if (!feats.length) return;
+          const f = feats[0];
+          const props = f.properties || {};
+          const rows = Object.entries(props).map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`).join("") || "<div><em>Sem atributos cadastrados</em></div>";
+          new maplibregl.Popup()
+            .setLngLat(e.lngLat)
+            .setHTML(`<div style="font-weight:700;margin-bottom:4px;color:#38bdf8">${f.source}</div>${rows}`)
+            .addTo(map);
+        });
+      });
+    }
+
+    init().catch(err => {
+      document.getElementById("manifest-info").textContent = "Erro ao carregar dados: " + err.message;
+    });
+  </script>
+</body>
+</html>

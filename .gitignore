@@ -1,0 +1,58 @@
+# Dependências e build
+node_modules/
+dist/
+build/
+.vite/
+*.local
+
+# Variáveis de ambiente e credenciais (NUNCA versionar)
+.env
+.env.*
+!.env.example
+*credentials*.json
+*service-account*.json
+*token*.json
+*.pem
+*.key
+
+# Arquivos geoespaciais pesados e mídias brutas (permanecem no Google Drive / Storage público)
+*.tif
+*.tiff
+*.geotiff
+*.jp2
+*.ecw
+*.ovr
+*.psx
+*.gpkg
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+*.mp4
+*.mov
+*.lrf
+*.srt
+*.pdf
+
+# Saídas geradas pelo pipeline geoespacial local
+public/tiles/
+public/rasters/
+public/data/tiles/
+public/data/rasters/
+tests/spatial_validation/data/*.png
+tests/spatial_validation/data/*.webp
+tests/spatial_validation/data/*.wld
+tests/spatial_validation/data/*.pgw
+tests/spatial_validation/data/*.aux.xml
+
+# Python / OS / IDE
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

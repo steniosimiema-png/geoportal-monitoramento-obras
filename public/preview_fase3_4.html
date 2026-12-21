@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validação Fases 3 e 4 — 4 Quinzenas + 12 Camadas GeoJSON</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; height: 100vh; display: flex; flex-direction: column; }
+    header { height: 54px; background: #0b1220; border-bottom: 1px solid #1e293b; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; }
+    header h1 { font-size: 15px; font-weight: 600; color: #f8fafc; }
+    header .badge { font-size: 11px; background: #064e3b; color: #6ee7b7; border: 1px solid #047857; padding: 4px 10px; border-radius: 999px; }
+    .main { flex: 1; display: flex; position: relative; overflow: hidden; }
+    aside { width: 330px; background: #111827; border-right: 1px solid #1e293b; padding: 14px; overflow-y: auto; font-size: 13px; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: #1e293b66; border: 1px solid #334155; border-radius: 8px; padding: 10px 12px; }
+    .card h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; margin-bottom: 8px; }
+    .period-btn { width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 6px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; cursor: pointer; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .period-btn.active { border-color: #38bdf8; background: #0c4a6e; color: #fff; font-weight: 600; }
+    .period-btn small { color: #94a3b8; font-weight: 400; }
+    .period-btn.active small { color: #bae6fd; }
+    label.layer-item { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 3px 0; font-size: 12px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.4); }
+    select, input[type="range"] { width: 100%; accent-color: #38bdf8; }
+    select { background: #0f172a; color: #f8fafc; border: 1px solid #334155; padding: 6px 8px; border-radius: 6px; }
+    #map { flex: 1; height: 100%; }
+    #coords { position: absolute; bottom: 12px; right: 12px; background: rgba(15,23,42,0.88); border: 1px solid #334155; padding: 6px 10px; border-radius: 6px; font-family: ui-monospace, monospace; font-size: 11px; color: #cbd5e1; z-index: 10; }
+    .meta { font-size: 11px; color: #94a3b8; line-height: 1.5; }
+    .meta strong { color: #e2e8f0; }
+    .maplibregl-popup-content { background: #0f172a; color: #f8fafc; border: 1px solid #334155; font-size: 12px; max-width: 300px; }
+    .maplibregl-popup-tip { border-top-color: #0f172a !important; }
+    button.fit-btn { width: 100%; padding: 7px 10px; border-radius: 6px; border: 1px solid #0284c7; background: #0369a1; color: #fff; font-weight: 600; font-size: 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="project-title">GEOportal — Projeto Assis Business (Fases 3 e 4)</h1>
+    <span class="badge">4 Quinzenas (Tiles XYZ z15–z20) • 12 GeoJSONs Validados</span>
+  </header>
+  <div class="main">
+    <aside>
+      <div class="card">
+        <h2>Quinzena / Ortomosaico</h2>
+        <div id="period-buttons"></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px;">
+          <span style="color:#94a3b8;">Opacidade</span><span id="opacity-val">95%</span>
+        </div>
+        <input type="range" id="ortho-opacity" min="0" max="100" value="95" />
+        <div class="meta" id="period-meta" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Mapa Base</h2>
+        <select id="basemap-select">
+          <option value="satellite" selected>Satélite (Esri World Imagery)</option>
+          <option value="streets">Ruas (OpenStreetMap)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <h2>Camadas GeoJSON (EPSG:4326)</h2>
+        <div id="layer-list"></div>
+      </div>
+
+      <button class="fit-btn" id="fit-btn">Enquadrar Área da Obra</button>
+    </aside>
+    <div id="map"></div>
+    <div id="coords">WGS 84: mova o cursor</div>
+  </div>
+
+  <script>
+    async function init() {
+      const catalog = await fetch("./data/catalog.json").then(r => r.json());
+      const periods = catalog.periodos;
+      const bounds = catalog.projeto.bounds_wgs84;
+      let activePeriodId = periods[periods.length - 1].id;
+      let currentOpacity = 0.95;
+
+      const map = new maplibregl.Map({
+        container: "map",
+        style: {
+          version: 8,
+          sources: {
+            "basemap-satellite": {
+              type: "raster",
+              tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+              tileSize: 256,
+              attribution: "Esri World Imagery"
+            },
+            "basemap-streets": {
+              type: "raster",
+              tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+              tileSize: 256,
+              attribution: "© OpenStreetMap"
+            }
+          },
+          layers: [
+            { id: "basemap-satellite-layer", type: "raster", source: "basemap-satellite" },
+            { id: "basemap-streets-layer", type: "raster", source: "basemap-streets", layout: { visibility: "none" } }
+          ]
+        },
+        center: [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2],
+        zoom: 17,
+        maxZoom: 21
+      });
+
+      map.addControl(new maplibregl.NavigationControl(), "top-right");
+      map.addControl(new maplibregl.FullscreenControl(), "top-right");
+      map.addControl(new maplibregl.ScaleControl({ maxWidth: 140, unit: "metric" }), "bottom-left");
+      map.on("mousemove", (e) => {
+        document.getElementById("coords").textContent =
+          `WGS 84: Lat ${e.lngLat.lat.toFixed(6)}°, Lon ${e.lngLat.lng.toFixed(6)}°`;
+      });
+
+      map.on("load", () => {
+        // Registrar tiles XYZ das 4 quinzenas
+        for (const p of periods) {
+          map.addSource(`ortho-${p.id}`, {
+            type: "raster",
+            tiles: [`${window.location.origin}/${p.tiles_url_template}`],
+            tileSize: 256,
+            bounds: p.bounding_box,
+            minzoom: p.tiles_zoom_range[0],
+            maxzoom: p.tiles_zoom_range[1]
+          });
+          map.addLayer({
+            id: `ortho-${p.id}-layer`,
+            type: "raster",
+            source: `ortho-${p.id}`,
+            layout: { visibility: p.id === activePeriodId ? "visible" : "none" },
+            paint: { "raster-opacity": currentOpacity, "raster-fade-duration": 0 }
+          });
+        }
+
+        // Botões de seleção de quinzena
+        const pContainer = document.getElementById("period-buttons");
+        const updatePeriodUI = () => {
+          const p = periods.find(x => x.id === activePeriodId);
+          for (const item of periods) {
+            map.setLayoutProperty(`ortho-${item.id}-layer`, "visibility", item.id === activePeriodId ? "visible" : "none");
+          }
+          document.querySelectorAll(".period-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.id === activePeriodId);
+          });
+          document.getElementById("period-meta").innerHTML =
+            `Fonte: <strong>${p.caminho_arquivo}</strong><br/>` +
+            `GSD: <strong>${p.gsd_cm} cm/px</strong> • Tiles: <strong>${p.tiles_count}</strong> (z15–z20)<br/>` +
+            `Drive ID: <code>${p.drive_file_id}</code>`;
+        };
+
+        for (const p of periods) {
+          const btn = document.createElement("button");
+          btn.className = "period-btn";
+          btn.dataset.id = p.id;
+          btn.innerHTML = `<span>${p.data_referencia}</span><small>${p.quinzena} • ${p.gsd_cm} cm</small>`;
+          btn.addEventListener("click", () => { activePeriodId = p.id; updatePeriodUI(); });
+          pContainer.appendChild(btn);
+        }
+        updatePeriodUI();
+
+        // Camadas GeoJSON reais
+        const layerList = document.getElementById("layer-list");
+        const clickable = [];
+        for (const lyr of catalog.camadas_vetoriais) {
+          if (lyr.quantidade_feicoes === 0) continue;
+          map.addSource(lyr.id, { type: "geojson", data: `./${lyr.arquivo_geojson}` });
+          const vis = lyr.visivel_padrao ? "visible" : "none";
+          const g = lyr.geometria.toUpperCase();
+          if (g.includes("POLYGON")) {
+            map.addLayer({ id: `${lyr.id}-fill`, type: "fill", source: lyr.id, layout: { visibility: vis }, paint: { "fill-color": lyr.cor_sugerida, "fill-opacity": 0.16 } });
+            map.addLayer({ id: `${lyr.id}-line`, type: "line", source: lyr.id, layout: { visibility: vis }, paint: { "line-color": lyr.cor_sugerida, "line-width": 2 } });
+            clickable.push(`${lyr.id}-fill`);
+          } else if (g.includes("LINE")) {
+            map.addLayer({ id: `${lyr.id}-line`, type: "line", source: lyr.id, layout: { visibility: vis }, paint: { "line-color": lyr.cor_sugerida, "line-width": lyr.categoria === "topografia" ? 1 : 2.5 } });
+            clickable.push(`${lyr.id}-line`);
+          } else if (g.includes("POINT")) {
+            map.addLayer({ id: `${lyr.id}-point`, type: "circle", source: lyr.id, layout: { visibility: vis }, paint: { "circle-radius": 6, "circle-color": "#ef4444", "circle-stroke-width": 2, "circle-stroke-color": "#fff" } });
+            clickable.push(`${lyr.id}-point`);
+          }
+
+          const lbl = document.createElement("label");
+          lbl.className = "layer-item";
+          lbl.innerHTML = `<input type="checkbox" ${lyr.visivel_padrao ? "checked" : ""} />` +
+            `<span class="swatch" style="background:${lyr.cor_sugerida}"></span>` +
+            `<span>${lyr.nome} <small style="color:#64748b">(${lyr.quantidade_feicoes})</small></span>`;
+          lbl.querySelector("input").addEventListener("change", (ev) => {
+            const v = ev.target.checked ? "visible" : "none";
+            [`${lyr.id}-fill`, `${lyr.id}-line`, `${lyr.id}-point`].forEach(id => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", v); });
+          });
+          layerList.appendChild(lbl);
+        }
+
+        const fitSite = () => map.fitBounds([[bounds[0], bounds[1]], [bounds[2], bounds[3]]], { padding: 40, duration: 500 });
+        fitSite();
+        document.getElementById("fit-btn").addEventListener("click", fitSite);
+
+        document.getElementById("basemap-select").addEventListener("change", (e) => {
+          const sat = e.target.value === "satellite";
+          map.setLayoutProperty("basemap-satellite-layer", "visibility", sat ? "visible" : "none");
+          map.setLayoutProperty("basemap-streets-layer", "visibility", sat ? "none" : "visible");
+        });
+
+        document.getElementById("ortho-opacity").addEventListener("input", (e) => {
+          currentOpacity = Number(e.target.value) / 100;
+          document.getElementById("opacity-val").textContent = `${e.target.value}%`;
+          for (const p of periods) map.setPaintProperty(`ortho-${p.id}-layer`, "raster-opacity", currentOpacity);
+        });
+
+        map.on("click", (e) => {
+          const feats = map.queryRenderedFeatures(e.point, { layers: clickable.filter(id => map.getLayer(id)) });
+          if (!feats.length) return;
+          const f = feats[0];
+          const rows = Object.entries(f.properties || {})
+            .filter(([k]) => !k.startsWith("_meta_"))
+            .map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`).join("");
+          new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<div style="font-weight:700;color:#38bdf8;margin-bottom:4px">${f.source}</div>${rows}`).addTo(map);
+        });
+      });
+    }
+    init();
+  </script>
+</body>
+</html>

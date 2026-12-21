@@ -1,0 +1,795 @@
+{
+  "schema_version": "2.0.0",
+  "projeto": {
+    "nome": "Projeto Assis Business",
+    "municipio": "Anápolis - GO",
+    "drive_root_folder_id": "1ay7HctbiYdj0VpjZjYUIF-m7gLVYVsW7",
+    "crs_original": "EPSG:31982",
+    "crs_publicacao": "EPSG:4326",
+    "bounds_wgs84": [
+      -48.9441064,
+      -16.3351366,
+      -48.9404848,
+      -16.3322985
+    ],
+    "intersecao_comum_utm22s": {
+      "bbox": [
+        719651.666,
+        8192897.341,
+        719979.213,
+        8193173.685
+      ],
+      "largura_m": 327.55,
+      "altura_m": 276.34,
+      "area_aprox_ha": 9.05,
+      "alinhamento_valido": true
+    },
+    "ultima_sincronizacao": "2026-12-20T21:22:28.964708+00:00",
+    "indicadores_geometria": {
+      "area_levantamento_m2": 67282.06,
+      "area_lote_02_m2": 13177.46,
+      "area_escavacao_m2": 7196.63,
+      "area_poligono_corte_m2": 7776.36,
+      "area_app_canal_30m_m2": 11427.67,
+      "area_app_dentro_area_02_m2": 5243.49,
+      "area_leito_canal_4m_m2": 761.84,
+      "extensao_eixo_canal_m": 190.46
+    }
+  },
+  "periodos": [
+    {
+      "id": "2026-10-21",
+      "nome_arquivo": "ortofoto_final.tif",
+      "drive_file_id": "1mGeQT3G-AXA4FoeGxzlP3JBniwga4ELI",
+      "data_referencia": "2026-10-21",
+      "ano": 2026,
+      "quinzena": "2026-10-Q2",
+      "formato": "GeoTIFF -> XYZ Tiles + Web PNG",
+      "tamanho": 446780535,
+      "crs": "EPSG:31982",
+      "bounding_box": [
+        -48.9440443,
+        -16.3350276,
+        -48.9408669,
+        -16.3322985
+      ],
+      "bbox_utm22s": [
+        719642.617,
+        8192896.482,
+        719979.213,
+        8193195.131
+      ],
+      "maplibre_coordinates": [
+        [
+          -48.9440443,
+          -16.3322985
+        ],
+        [
+          -48.9408669,
+          -16.3322985
+        ],
+        [
+          -48.9408669,
+          -16.3350276
+        ],
+        [
+          -48.9440443,
+          -16.3350276
+        ]
+      ],
+      "dimensoes_originais_px": [
+        12897,
+        11443
+      ],
+      "dimensoes_web_px": [
+        2048,
+        1833
+      ],
+      "tamanho_web_png_bytes": 5818476,
+      "resolucao": "0.02610 m/px (2.61 cm/px)",
+      "gsd_cm": 2.61,
+      "caminho_arquivo": "2026-10-21/ortofoto_final.tif",
+      "arquivo_auxiliar": "data/rasters/2026-10-21/ortomosaico_2026-10-21_web.wld",
+      "web_preview_url": "data/rasters/2026-10-21/ortomosaico_2026-10-21_web.png",
+      "tiles_url_template": "data/tiles/2026-10-21/{z}/{x}/{y}.png",
+      "tiles_zoom_range": [
+        15,
+        20
+      ],
+      "tiles_count": 108,
+      "status_validacao": "validado",
+      "data_sincronizacao": "2026-12-20T21:19:59.260823+00:00",
+      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.61 cm/px). PNG original sem georreferenciamento, validado contra GeoTIFF de dimensões idênticas."
+    },
+    {
+      "id": "2026-11-05",
+      "nome_arquivo": "ortofoto_final.tif",
+      "drive_file_id": "1R6OZqAQ-uGo_nAG4FqggvGWKMud7HtML",
+      "data_referencia": "2026-11-05",
+      "ano": 2026,
+      "quinzena": "2026-11-Q1",
+      "formato": "GeoTIFF -> XYZ Tiles + Web PNG",
+      "tamanho": 427937583,
+      "crs": "EPSG:31982",
+      "bounding_box": [
+        -48.9441064,
+        -16.3351366,
+        -48.9404848,
+        -16.3323841
+      ],
+      "bbox_utm22s": [
+        719635.874,
+        8192884.533,
+        720019.934,
+        8193185.249
+      ],
+      "maplibre_coordinates": [
+        [
+          -48.9441064,
+          -16.3323841
+        ],
+        [
+          -48.9404848,
+          -16.3323841
+        ],
+        [
+          -48.9404848,
+          -16.3351366
+        ],
+        [
+          -48.9441064,
+          -16.3351366
+        ]
+      ],
+      "dimensoes_originais_px": [
+        13972,
+        10940
+      ],
+      "dimensoes_web_px": [
+        2048,
+        1622
+      ],
+      "tamanho_web_png_bytes": 5025460,
+      "resolucao": "0.02749 m/px (2.75 cm/px)",
+      "gsd_cm": 2.75,
+      "caminho_arquivo": "2026-11-05/ortofoto_final.tif",
+      "arquivo_auxiliar": "data/rasters/2026-11-05/ortomosaico_2026-11-05_web.wld",
+      "web_preview_url": "data/rasters/2026-11-05/ortomosaico_2026-11-05_web.png",
+      "tiles_url_template": "data/tiles/2026-11-05/{z}/{x}/{y}.png",
+      "tiles_zoom_range": [
+        15,
+        20
+      ],
+      "tiles_count": 116,
+      "status_validacao": "validado",
+      "data_sincronizacao": "2026-12-20T21:20:07.508598+00:00",
+      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.75 cm/px). Sem ortomosaico PNG na pasta; gerado derivado web diretamente do GeoTIFF oficial."
+    },
+    {
+      "id": "2026-11-23",
+      "nome_arquivo": "ortofoto_final.tif",
+      "drive_file_id": "1bjOECVT7Oh5MmZBsOMigMxRE2LnKjFVm",
+      "data_referencia": "2026-11-23",
+      "ano": 2026,
+      "quinzena": "2026-11-Q2",
+      "formato": "GeoTIFF -> XYZ Tiles + Web PNG",
+      "tamanho": 440901221,
+      "crs": "EPSG:31982",
+      "bounding_box": [
+        -48.944003,
+        -16.3350951,
+        -48.9405313,
+        -16.3324077
+      ],
+      "bbox_utm22s": [
+        719646.898,
+        8192889.001,
+        720014.996,
+        8193182.682
+      ],
+      "maplibre_coordinates": [
+        [
+          -48.944003,
+          -16.3324077
+        ],
+        [
+          -48.9405313,
+          -16.3324077
+        ],
+        [
+          -48.9405313,
+          -16.3350951
+        ],
+        [
+          -48.944003,
+          -16.3350951
+        ]
+      ],
+      "dimensoes_originais_px": [
+        13865,
+        11062
+      ],
+      "dimensoes_web_px": [
+        2048,
+        1652
+      ],
+      "tamanho_web_png_bytes": 5215207,
+      "resolucao": "0.02655 m/px (2.66 cm/px)",
+      "gsd_cm": 2.66,
+      "caminho_arquivo": "2026-11-23/ortofoto_final.tif",
+      "arquivo_auxiliar": "data/rasters/2026-11-23/ortomosaico_2026-11-23_web.wld",
+      "web_preview_url": "data/rasters/2026-11-23/ortomosaico_2026-11-23_web.png",
+      "tiles_url_template": "data/tiles/2026-11-23/{z}/{x}/{y}.png",
+      "tiles_zoom_range": [
+        15,
+        20
+      ],
+      "tiles_count": 111,
+      "status_validacao": "validado",
+      "data_sincronizacao": "2026-12-20T21:20:15.484315+00:00",
+      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.66 cm/px). PNG original sem georreferenciamento, validado contra GeoTIFF de dimensões idênticas."
+    },
+    {
+      "id": "2026-12-04",
+      "nome_arquivo": "ortofoto_final.tif",
+      "drive_file_id": "1G4FssXw-zWL4jTGbUHfubkI3DLnPK29G",
+      "data_referencia": "2026-12-04",
+      "ano": 2026,
+      "quinzena": "2026-12-Q1",
+      "formato": "GeoTIFF -> XYZ Tiles + Web PNG",
+      "tamanho": 454440751,
+      "crs": "EPSG:31982",
+      "bounding_box": [
+        -48.9439576,
+        -16.3350187,
+        -48.9405819,
+        -16.3324895
+      ],
+      "bbox_utm22s": [
+        719651.666,
+        8192897.341,
+        720009.678,
+        8193173.685
+      ],
+      "maplibre_coordinates": [
+        [
+          -48.9439576,
+          -16.3324895
+        ],
+        [
+          -48.9405819,
+          -16.3324895
+        ],
+        [
+          -48.9405819,
+          -16.3350187
+        ],
+        [
+          -48.9439576,
+          -16.3350187
+        ]
+      ],
+      "dimensoes_originais_px": [
+        13765,
+        10625
+      ],
+      "dimensoes_web_px": [
+        2048,
+        1599
+      ],
+      "tamanho_web_png_bytes": 5516096,
+      "resolucao": "0.02601 m/px (2.60 cm/px)",
+      "gsd_cm": 2.6,
+      "caminho_arquivo": "2026-12-04/ortofoto_final.tif",
+      "arquivo_auxiliar": "data/rasters/2026-12-04/ortomosaico_2026-12-04_web.wld",
+      "web_preview_url": "data/rasters/2026-12-04/ortomosaico_2026-12-04_web.png",
+      "tiles_url_template": "data/tiles/2026-12-04/{z}/{x}/{y}.png",
+      "tiles_zoom_range": [
+        15,
+        20
+      ],
+      "tiles_count": 110,
+      "status_validacao": "validado",
+      "data_sincronizacao": "2026-12-20T21:20:42.190337+00:00",
+      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.60 cm/px). Divergência dimensional: 2026-12-04/Ortofoto/Assis04122026.png (13659x10487 px, sem georreferenciamento) difere do GeoTIFF oficial 2026-12-04/ortofoto_final.tif (13765x10625 px). PNG preservado no Drive; utilizado GeoTIFF oficial para evitar deslocamento."
+    }
+  ],
+  "camadas_vetoriais": [
+    {
+      "id": "limite_obra",
+      "nome": "Limite da Área de Levantamento",
+      "categoria": "limite_obra",
+      "arquivo_geojson": "data/vectors/limite_obra.geojson",
+      "fonte_drive": "vetores_geojson/Assis0412_localizacao_area_levantamento.geojson",
+      "drive_file_id": "1At6MQjIjSrGwI6BMZXmSf3rL7XId-Kzk",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-12-04",
+      "quinzena": "2026-12-Q1",
+      "geometria": "POLYGON",
+      "quantidade_feicoes": 1,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9439328,
+        -16.334982,
+        -48.9406094,
+        -16.3325209
+      ],
+      "area_total_m2_calc": 67282.06,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 9450,
+      "visivel_padrao": true,
+      "cor_sugerida": "#38bdf8",
+      "status_validacao": "validado",
+      "observacoes": "Perímetro geral do levantamento aerofotogramétrico (QGIS Assis0412)."
+    },
+    {
+      "id": "limite_area_02",
+      "nome": "Limite Área 02 (Lote)",
+      "categoria": "limite_obra",
+      "arquivo_geojson": "data/vectors/limite_area_02.geojson",
+      "fonte_drive": "vetores_geojson/Limite_Area_02.geojson",
+      "drive_file_id": "1Y6x-v4vJSeHEIJe70ul97rx7zESEWWEX",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "geometria": "POLYGON",
+      "quantidade_feicoes": 1,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9428422,
+        -16.3344231,
+        -48.9412262,
+        -16.3331033
+      ],
+      "area_total_m2_calc": 13177.46,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 1375,
+      "visivel_padrao": true,
+      "cor_sugerida": "#facc15",
+      "status_validacao": "validado",
+      "observacoes": "Perímetro oficial da Área 02 (QGIS Assis0511)."
+    },
+    {
+      "id": "areas_intervencao",
+      "nome": "Área de Escavação (Setores 1 a 4)",
+      "categoria": "areas_intervencao",
+      "arquivo_geojson": "data/vectors/areas_intervencao.geojson",
+      "fonte_drive": "vetores_geojson/Limite_Area_Escavacao.geojson",
+      "drive_file_id": "1nvddAAoTzk_FanXufNbjtR71uW0X4Y55",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "geometria": "POLYGON",
+      "quantidade_feicoes": 1,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9428422,
+        -16.3344231,
+        -48.941706,
+        -16.3336064
+      ],
+      "area_total_m2_calc": 7196.63,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 1270,
+      "visivel_padrao": true,
+      "cor_sugerida": "#f97316",
+      "status_validacao": "validado",
+      "observacoes": "Área de escavação delimitada nos Setores 1 a 4 da Área 02."
+    },
+    {
+      "id": "poligono_corte",
+      "nome": "Polígono de Corte / Terraplenagem",
+      "categoria": "areas_intervencao",
+      "arquivo_geojson": "data/vectors/poligono_corte.geojson",
+      "fonte_drive": "vetores_geojson/Assis0511_Corte_APP_Poligono_Corte.geojson",
+      "drive_file_id": "1_oVZHYe9ZtwJyLjnoQA60MJo2h7yS0qE",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "geometria": "POLYGON",
+      "quantidade_feicoes": 1,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9428422,
+        -16.3344231,
+        -48.9416625,
+        -16.3335993
+      ],
+      "area_total_m2_calc": 7776.36,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 1322,
+      "visivel_padrao": false,
+      "cor_sugerida": "#ef4444",
+      "status_validacao": "validado",
+      "observacoes": "Polígono de cálculo de corte (9.013,0 m³ registrados no QGIS)."
+    },
+    {
+      "id": "app_canal_30m",
+      "nome": "APP Curso d'Água (30 m)",
+      "categoria": "app_hidrografia",
+      "arquivo_geojson": "data/vectors/app_canal_30m.geojson",
+      "fonte_drive": "vetores_geojson/Assis0511_Corte_APP_APP_Canal_30m.geojson",
+      "drive_file_id": "1lmSBDi6V7iNQ44KBeudsrK6gV2dWSGRp",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "geometria": "MULTIPOLYGON",
+      "quantidade_feicoes": 1,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9418941,
+        -16.3342446,
+        -48.9410722,
+        -16.332443
+      ],
+      "area_total_m2_calc": 11427.67,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 25276,
+      "visivel_padrao": true,
+      "cor_sugerida": "#22c55e",
+      "status_validacao": "validado",
+      "observacoes": "Faixa de APP de 30 m da borda do leito (art. 4º I a, Lei 12.651/12)."
+    },
+    {
+      "id": "app_dentro_area_02",
+      "nome": "APP Sobreposta à Área 02",
+      "categoria": "app_hidrografia",
+      "arquivo_geojson": "data/vectors/app_dentro_area_02.geojson",
+      "fonte_drive": "vetores_geojson/Assis0511_Corte_APP_APP_dentro_Area_02.geojson",
+      "drive_file_id": "1OUIFhU6LoXM21usvx5GstxMAtUZRD5lp",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "geometria": "MULTIPOLYGON",
+      "quantidade_feicoes": 1,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9418539,
+        -16.3342446,
+        -48.9412367,
+        -16.3331033
+      ],
+      "area_total_m2_calc": 5243.49,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 11516,
+      "visivel_padrao": false,
+      "cor_sugerida": "#10b981",
+      "status_validacao": "validado",
+      "observacoes": "Interseção da faixa de APP com o perímetro da Área 02."
+    },
+    {
+      "id": "leito_canal_4m",
+      "nome": "Leito do Canal (4 m — Concretado)",
+      "categoria": "app_hidrografia",
+      "arquivo_geojson": "data/vectors/leito_canal_4m.geojson",
+      "fonte_drive": "vetores_geojson/Assis0511_Corte_APP_Leito_Canal_4m.geojson",
+      "drive_file_id": "1K-QVC4RehrXV-GwL3zw3yXptZ4XHj8ju",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "geometria": "POLYGON",
+      "quantidade_feicoes": 1,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9416134,
+        -16.334162,
+        -48.9413396,
+        -16.332459
+      ],
+      "area_total_m2_calc": 761.84,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 12823,
+      "visivel_padrao": true,
+      "cor_sugerida": "#06b6d4",
+      "status_validacao": "validado",
+      "observacoes": "Leito regular estimado (4 m, canal concretado)."
+    },
+    {
+      "id": "eixo_canal",
+      "nome": "Eixo do Canal",
+      "categoria": "app_hidrografia",
+      "arquivo_geojson": "data/vectors/eixo_canal.geojson",
+      "fonte_drive": "vetores_geojson/Assis0511_Corte_APP_Eixo_Canal.geojson",
+      "drive_file_id": "1IcobiCgsqB1kCtfjVeJM4m7sFj1wYjQq",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "geometria": "LINESTRING",
+      "quantidade_feicoes": 1,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9415947,
+        -16.3341565,
+        -48.9413574,
+        -16.3324601
+      ],
+      "area_total_m2_calc": null,
+      "extensao_total_m_calc": 190.46,
+      "tamanho_bytes": 4651,
+      "visivel_padrao": true,
+      "cor_sugerida": "#0ea5e9",
+      "status_validacao": "validado",
+      "observacoes": "Eixo linear do canal extraído a partir do MDT."
+    },
+    {
+      "id": "ponto_projeto",
+      "nome": "Ponto de Referência do Empreendimento",
+      "categoria": "referencia",
+      "arquivo_geojson": "data/vectors/ponto_projeto.geojson",
+      "fonte_drive": "vetores_geojson/Assis0412_localizacao_ponto_projeto.geojson",
+      "drive_file_id": "1tw90wCnbUbmccFx56i6SlWdoYbuEaokR",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-12-04",
+      "quinzena": "2026-12-Q1",
+      "geometria": "POINT",
+      "quantidade_feicoes": 1,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9423439,
+        -16.3338135,
+        -48.9423439,
+        -16.3338135
+      ],
+      "area_total_m2_calc": null,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 606,
+      "visivel_padrao": true,
+      "cor_sugerida": "#ffffff",
+      "status_validacao": "validado",
+      "observacoes": "Ponto central de localização do Projeto Assis Business."
+    },
+    {
+      "id": "curvas_nivel_total_1m",
+      "nome": "Curvas de Nível 1 m (Área Total)",
+      "categoria": "topografia",
+      "arquivo_geojson": "data/vectors/curvas_nivel_total_1m.geojson",
+      "fonte_drive": "vetores_geojson/Curvas_MDT_v2_1m_SIRGAS22S.geojson",
+      "drive_file_id": "14osnyDVpOy3R_C1l0-VOaBozvmEXfG4X",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "geometria": "LINESTRING",
+      "quantidade_feicoes": 637,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9439704,
+        -16.3350093,
+        -48.9405688,
+        -16.3324845
+      ],
+      "area_total_m2_calc": null,
+      "extensao_total_m_calc": 6871.56,
+      "tamanho_bytes": 758235,
+      "visivel_padrao": false,
+      "cor_sugerida": "#d97706",
+      "status_validacao": "validado",
+      "observacoes": "Curvas de nível com equidistância de 1 m geradas do MDT v2."
+    },
+    {
+      "id": "curvas_nivel_area_02_1m",
+      "nome": "Curvas de Nível 1 m (Área 02)",
+      "categoria": "topografia",
+      "arquivo_geojson": "data/vectors/curvas_nivel_area_02_1m.geojson",
+      "fonte_drive": "vetores_geojson/Curvas_Area_02_1m.geojson",
+      "drive_file_id": "1wpO5PHy4B3dMpF1F7K1uWy2IXx-RMizR",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "geometria": "MULTILINESTRING",
+      "quantidade_feicoes": 95,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9428347,
+        -16.3344016,
+        -48.9412374,
+        -16.3331065
+      ],
+      "area_total_m2_calc": null,
+      "extensao_total_m_calc": 1570.47,
+      "tamanho_bytes": 133118,
+      "visivel_padrao": false,
+      "cor_sugerida": "#f59e0b",
+      "status_validacao": "validado",
+      "observacoes": "Recorte das curvas de nível 1 m na Área 02."
+    },
+    {
+      "id": "curvas_nivel_escavacao_1m",
+      "nome": "Curvas de Nível 1 m (Escavação)",
+      "categoria": "topografia",
+      "arquivo_geojson": "data/vectors/curvas_nivel_escavacao_1m.geojson",
+      "fonte_drive": "vetores_geojson/Curvas_Area_Escavacao_1m.geojson",
+      "drive_file_id": "1BqmXYaqpB7Em3LbBpSyO7NQdWtOdCTtn",
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "geometria": "MULTILINESTRING",
+      "quantidade_feicoes": 12,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": [
+        -48.9428347,
+        -16.3344016,
+        -48.9417656,
+        -16.3336081
+      ],
+      "area_total_m2_calc": null,
+      "extensao_total_m_calc": 595.29,
+      "tamanho_bytes": 27583,
+      "visivel_padrao": false,
+      "cor_sugerida": "#fb923c",
+      "status_validacao": "validado",
+      "observacoes": "Recorte das curvas de nível 1 m na área de escavação."
+    },
+    {
+      "id": "estruturas",
+      "nome": "Estruturas",
+      "categoria": "estruturas",
+      "arquivo_geojson": "data/vectors/estruturas.geojson",
+      "fonte_drive": null,
+      "drive_file_id": null,
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": null,
+      "quinzena": null,
+      "geometria": "Vazio (aguardando vetorização QGIS)",
+      "quantidade_feicoes": 0,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": null,
+      "area_total_m2_calc": null,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 277,
+      "visivel_padrao": false,
+      "cor_sugerida": "#a855f7",
+      "status_validacao": "pendente_vetorizacao",
+      "observacoes": "Camada prevista na estrutura do Geoportal; ainda sem feições vetorizadas no QGIS."
+    },
+    {
+      "id": "acessos",
+      "nome": "Acessos e Vias Internas",
+      "categoria": "acessos",
+      "arquivo_geojson": "data/vectors/acessos.geojson",
+      "fonte_drive": null,
+      "drive_file_id": null,
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": null,
+      "quinzena": null,
+      "geometria": "Vazio (aguardando vetorização QGIS)",
+      "quantidade_feicoes": 0,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": null,
+      "area_total_m2_calc": null,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 274,
+      "visivel_padrao": false,
+      "cor_sugerida": "#94a3b8",
+      "status_validacao": "pendente_vetorizacao",
+      "observacoes": "Camada prevista na estrutura do Geoportal; ainda sem feições vetorizadas no QGIS."
+    },
+    {
+      "id": "trechos_executados",
+      "nome": "Trechos Executados",
+      "categoria": "trechos_executados",
+      "arquivo_geojson": "data/vectors/trechos_executados.geojson",
+      "fonte_drive": null,
+      "drive_file_id": null,
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": null,
+      "quinzena": null,
+      "geometria": "Vazio (aguardando vetorização QGIS)",
+      "quantidade_feicoes": 0,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": null,
+      "area_total_m2_calc": null,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 285,
+      "visivel_padrao": false,
+      "cor_sugerida": "#14b8a6",
+      "status_validacao": "pendente_vetorizacao",
+      "observacoes": "Camada prevista na estrutura do Geoportal; ainda sem feições vetorizadas no QGIS."
+    },
+    {
+      "id": "evolucao_quinzenal",
+      "nome": "Evolução Quinzenal (Vetorial)",
+      "categoria": "evolucao_quinzenal",
+      "arquivo_geojson": "data/vectors/evolucao_quinzenal.geojson",
+      "fonte_drive": null,
+      "drive_file_id": null,
+      "crs_original": "EPSG:31982",
+      "crs_publicacao": "EPSG:4326",
+      "data_referencia": null,
+      "quinzena": null,
+      "geometria": "Vazio (aguardando vetorização QGIS)",
+      "quantidade_feicoes": 0,
+      "feicoes_invalidas": 0,
+      "bbox_wgs84": null,
+      "area_total_m2_calc": null,
+      "extensao_total_m_calc": null,
+      "tamanho_bytes": 285,
+      "visivel_padrao": false,
+      "cor_sugerida": "#ec4899",
+      "status_validacao": "pendente_vetorizacao",
+      "observacoes": "Camada prevista na estrutura do Geoportal; ainda sem feições vetorizadas no QGIS."
+    }
+  ],
+  "alertas_sincronizacao": [
+    {
+      "nivel": "info",
+      "arquivo": "2026-10-21/Assis_2110Tif.tif",
+      "mensagem": "Duplicata idêntica (446780535 bytes) de 2026-10-21/ortofoto_final.tif; ignorada na publicação.",
+      "data_deteccao": "2026-12-20T21:19:59.260823+00:00"
+    },
+    {
+      "nivel": "info",
+      "arquivo": "2026-10-21/Entrega_Assis_2110/01_Raster/Ortomosaico_Assis_2110.tif",
+      "mensagem": "Duplicata idêntica (446780535 bytes) de 2026-10-21/ortofoto_final.tif; ignorada na publicação.",
+      "data_deteccao": "2026-12-20T21:19:59.260823+00:00"
+    },
+    {
+      "nivel": "info",
+      "arquivo": "2026-10-21/Assis_2110.png",
+      "mensagem": "PNG original 2026-10-21/Assis_2110.png (12897x11443 px) sem World File/CRS, porém idêntico em dimensões ao GeoTIFF 2026-10-21/ortofoto_final.tif. Utilizado GeoTIFF oficial como fonte.",
+      "data_deteccao": "2026-12-20T21:19:59.260823+00:00"
+    },
+    {
+      "nivel": "info",
+      "arquivo": "2026-11-05/Projeto Shape_Qgis/Ortomosaico_SIRGAS22S.tif",
+      "mensagem": "Duplicata idêntica (427937583 bytes) de 2026-11-05/ortofoto_final.tif; ignorada na publicação.",
+      "data_deteccao": "2026-12-20T21:20:07.508598+00:00"
+    },
+    {
+      "nivel": "aviso",
+      "arquivo": "2026-11-05/",
+      "mensagem": "Campanha 2026-11-05 não possui ortomosaico em PNG (apenas GeoTIFF e pranchas). Utilizado GeoTIFF canônico.",
+      "data_deteccao": "2026-12-20T21:20:07.508598+00:00"
+    },
+    {
+      "nivel": "info",
+      "arquivo": "2026-11-23/Ortofoto_Assis2311/Assis_2311.tif",
+      "mensagem": "Duplicata idêntica (440901221 bytes) de 2026-11-23/ortofoto_final.tif; ignorada na publicação.",
+      "data_deteccao": "2026-12-20T21:20:15.484315+00:00"
+    },
+    {
+      "nivel": "info",
+      "arquivo": "2026-11-23/Ortofoto_Assis2311/Assis_2311.png",
+      "mensagem": "PNG original 2026-11-23/Ortofoto_Assis2311/Assis_2311.png (13865x11062 px) sem World File/CRS, porém idêntico em dimensões ao GeoTIFF 2026-11-23/ortofoto_final.tif. Utilizado GeoTIFF oficial como fonte.",
+      "data_deteccao": "2026-12-20T21:20:15.484315+00:00"
+    },
+    {
+      "nivel": "info",
+      "arquivo": "2026-12-04/Ortofoto/assis04122026Tiff.tif",
+      "mensagem": "Duplicata idêntica (454440751 bytes) de 2026-12-04/ortofoto_final.tif; ignorada na publicação.",
+      "data_deteccao": "2026-12-20T21:20:42.190337+00:00"
+    },
+    {
+      "nivel": "aviso",
+      "arquivo": "2026-12-04/Ortofoto/Assis04122026.png",
+      "mensagem": "Divergência dimensional: 2026-12-04/Ortofoto/Assis04122026.png (13659x10487 px, sem georreferenciamento) difere do GeoTIFF oficial 2026-12-04/ortofoto_final.tif (13765x10625 px). PNG preservado no Drive; utilizado GeoTIFF oficial para evitar deslocamento.",
+      "data_deteccao": "2026-12-20T21:20:42.190337+00:00"
+    },
+    {
+      "nivel": "aviso",
+      "arquivo": "Assis0511_Corte_APP_APP_Canal_30m.geojson",
+      "mensagem": "Feição #1 corrigida automaticamente via MakeValid().",
+      "data_deteccao": "2026-12-20T21:20:14.744109+00:00"
+    },
+    {
+      "nivel": "aviso",
+      "arquivo": "Assis0511_Corte_APP_APP_dentro_Area_02.geojson",
+      "mensagem": "Feição #1 corrigida automaticamente via MakeValid().",
+      "data_deteccao": "2026-12-20T21:20:14.744109+00:00"
+    }
+  ]
+}

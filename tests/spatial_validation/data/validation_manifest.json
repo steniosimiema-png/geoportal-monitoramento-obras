@@ -1,0 +1,211 @@
+{
+  "gerado_em": "2026-12-20T20:19:46.560509+00:00",
+  "projeto": "Projeto Assis Business (Anápolis - GO)",
+  "crs_producao": "EPSG:31982 (SIRGAS 2000 / UTM zone 22S)",
+  "crs_publicacao": "EPSG:4326 (WGS 84) / EPSG:3857 (Web Mercator raster)",
+  "campanhas_validadas": [
+    {
+      "data_referencia": "2026-10-21",
+      "quinzena": "2026-10-Q2",
+      "arquivo_fonte": "2026-10-21\\ortofoto_final.tif",
+      "dimensoes_px": [
+        12897,
+        11443
+      ],
+      "gsd_m": 0.0261,
+      "crs_original": "EPSG:31982",
+      "bbox_utm22s": [
+        719642.617,
+        8192896.482,
+        719979.213,
+        8193195.131
+      ],
+      "bbox_wgs84": [
+        -48.9440443,
+        -16.3350273,
+        -48.9408668,
+        -16.3322985
+      ]
+    },
+    {
+      "data_referencia": "2026-11-05",
+      "quinzena": "2026-11-Q1",
+      "arquivo_fonte": "2026-11-05\\ortofoto_final.tif",
+      "dimensoes_px": [
+        13972,
+        10940
+      ],
+      "gsd_m": 0.02749,
+      "crs_original": "EPSG:31982",
+      "bbox_utm22s": [
+        719635.874,
+        8192884.533,
+        720019.934,
+        8193185.249
+      ],
+      "bbox_wgs84": [
+        -48.9441064,
+        -16.3351359,
+        -48.9404847,
+        -16.3323841
+      ]
+    },
+    {
+      "data_referencia": "2026-11-23",
+      "quinzena": "2026-11-Q2",
+      "arquivo_fonte": "2026-11-23\\Ortofoto_Assis2311\\Assis_2311.tif",
+      "dimensoes_px": [
+        13865,
+        11062
+      ],
+      "gsd_m": 0.02655,
+      "crs_original": "EPSG:31982",
+      "bbox_utm22s": [
+        719646.898,
+        8192889.001,
+        720014.996,
+        8193182.682
+      ],
+      "bbox_wgs84": [
+        -48.944003,
+        -16.3350945,
+        -48.9405313,
+        -16.3324077
+      ]
+    },
+    {
+      "data_referencia": "2026-12-04",
+      "quinzena": "2026-12-Q1",
+      "arquivo_fonte": "2026-12-04\\ortofoto_final.tif",
+      "dimensoes_px": [
+        13765,
+        10625
+      ],
+      "gsd_m": 0.02601,
+      "crs_original": "EPSG:31982",
+      "bbox_utm22s": [
+        719651.666,
+        8192897.341,
+        720009.678,
+        8193173.685
+      ],
+      "bbox_wgs84": [
+        -48.9439576,
+        -16.3350188,
+        -48.9405818,
+        -16.3324895
+      ]
+    }
+  ],
+  "intersecao_comum_utm22s": {
+    "bbox": [
+      719651.666,
+      8192897.341,
+      719979.213,
+      8193173.685
+    ],
+    "largura_m": 327.55,
+    "altura_m": 276.34,
+    "area_aprox_ha": 9.05
+  },
+  "teste_raster_real": {
+    "arquivo_png": "ortomosaico_2026-12-04_web.png",
+    "arquivo_worldfile": "ortomosaico_2026-12-04_web.wld",
+    "dimensoes_px": [
+      2048,
+      1599
+    ],
+    "tamanho_bytes": 5516096,
+    "tamanho_mb": 5.26,
+    "maplibre_coordinates": [
+      [
+        -48.9439576,
+        -16.3324895
+      ],
+      [
+        -48.9405819,
+        -16.3324895
+      ],
+      [
+        -48.9405819,
+        -16.3350187
+      ],
+      [
+        -48.9439576,
+        -16.3350187
+      ]
+    ],
+    "bounds_wgs84": [
+      -48.9439576,
+      -16.3350187,
+      -48.9405819,
+      -16.3324895
+    ]
+  },
+  "camadas_geojson_teste": [
+    {
+      "arquivo": "limite_levantamento.geojson",
+      "fonte_drive": "vetores_geojson\\Assis0412_localizacao_area_levantamento.geojson",
+      "crs_publicacao": "EPSG:4326 (CRS84)",
+      "crs_original": "EPSG:31982",
+      "feicoes": 1,
+      "tamanho_bytes": 9120
+    },
+    {
+      "arquivo": "limite_area_02.geojson",
+      "fonte_drive": "vetores_geojson\\Limite_Area_02.geojson",
+      "crs_publicacao": "EPSG:4326 (CRS84)",
+      "crs_original": "EPSG:31982",
+      "feicoes": 1,
+      "tamanho_bytes": 1036
+    },
+    {
+      "arquivo": "limite_area_escavacao.geojson",
+      "fonte_drive": "vetores_geojson\\Limite_Area_Escavacao.geojson",
+      "crs_publicacao": "EPSG:4326 (CRS84)",
+      "crs_original": "EPSG:31982",
+      "feicoes": 1,
+      "tamanho_bytes": 923
+    },
+    {
+      "arquivo": "poligono_corte.geojson",
+      "fonte_drive": "vetores_geojson\\Assis0511_Corte_APP_Poligono_Corte.geojson",
+      "crs_publicacao": "EPSG:4326 (CRS84)",
+      "crs_original": "EPSG:31982",
+      "feicoes": 1,
+      "tamanho_bytes": 984
+    },
+    {
+      "arquivo": "app_canal_30m.geojson",
+      "fonte_drive": "vetores_geojson\\Assis0511_Corte_APP_APP_Canal_30m.geojson",
+      "crs_publicacao": "EPSG:4326 (CRS84)",
+      "crs_original": "EPSG:31982",
+      "feicoes": 1,
+      "tamanho_bytes": 24807
+    },
+    {
+      "arquivo": "leito_canal_4m.geojson",
+      "fonte_drive": "vetores_geojson\\Assis0511_Corte_APP_Leito_Canal_4m.geojson",
+      "crs_publicacao": "EPSG:4326 (CRS84)",
+      "crs_original": "EPSG:31982",
+      "feicoes": 1,
+      "tamanho_bytes": 12486
+    },
+    {
+      "arquivo": "eixo_canal.geojson",
+      "fonte_drive": "vetores_geojson\\Assis0511_Corte_APP_Eixo_Canal.geojson",
+      "crs_publicacao": "EPSG:4326 (CRS84)",
+      "crs_original": "EPSG:31982",
+      "feicoes": 1,
+      "tamanho_bytes": 4325
+    },
+    {
+      "arquivo": "ponto_projeto.geojson",
+      "fonte_drive": "vetores_geojson\\Assis0412_localizacao_ponto_projeto.geojson",
+      "crs_publicacao": "EPSG:4326 (CRS84)",
+      "crs_original": "EPSG:31982",
+      "feicoes": 1,
+      "tamanho_bytes": 298
+    }
+  ]
+}
