@@ -15,6 +15,7 @@ import {
   formatDateBR,
   formatQuinzenaLabel,
 } from '../utils/formatters';
+import { resolvePublicAssetUrl } from '../services/catalogService';
 
 interface TimelinePageProps {
   catalog: GeoportalCatalog;
@@ -209,7 +210,7 @@ export const TimelinePage: React.FC<TimelinePageProps> = ({
               {selectedPeriod.web_preview_url && (
                 <div className="mt-4 overflow-hidden rounded-lg border border-gis-border bg-slate-950">
                   <img
-                    src={`./${selectedPeriod.web_preview_url}`}
+                    src={resolvePublicAssetUrl(selectedPeriod.web_preview_url)}
                     alt={`Ortomosaico ${selectedPeriod.data_referencia}`}
                     className="max-h-64 w-full object-contain"
                     loading="lazy"

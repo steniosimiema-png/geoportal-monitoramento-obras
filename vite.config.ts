@@ -7,6 +7,9 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: false,
+    watch: {
+      ignored: ['**/release_public/**', '**/public/data/tiles/**', '**/public/data/rasters/**'],
+    },
   },
   build: {
     outDir: 'dist',

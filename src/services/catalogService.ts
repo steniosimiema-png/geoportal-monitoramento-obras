@@ -10,15 +10,40 @@ export interface SyncLogEntry {
   origem: string;
 }
 
-const CATALOG_URL = import.meta.env.VITE_CATALOG_URL || './data/catalog.json';
-const SYNC_LOG_URL = './data/sync_log.json';
+/**
+ * Base URL configurável para distribuição pública de dados (ex.: Cloudflare R2,
+ * GCS Bucket público ou pasta local ./data em desenvolvimento).
+ */
+const RAW_DATA_BASE = (import.meta.env.VITE_PUBLIC_DATA_BASE_URL || '').trim().replace(/\/+$/, '');
+const CUSTOM_CATALOG_URL = (import.meta.env.VITE_CATALOG_URL || '').trim();
 
 export function resolvePublicAssetUrl(relativePath: string): string {
   if (/^https?:\/\//i.test(relativePath)) {
     return relativePath;
   }
-  const clean = relativePath.replace(/^\/+/, '');
+  const clean = relativePath.replace(/^\.?\//, '');
+
+  // Se houver base externa configurada (ex.: https://pub-xxx.r2.dev ou https://cdn.exemplo.com/data)
+  if (RAW_DATA_BASE && /^https?:\/\//i.test(RAW_DATA_BASE)) {
+    const subPath = clean.replace(/^data\//, '');
+    return `${RAW_DATA_BASE}/${subPath}`;
+  }
+
   return new URL(`./${clean}`, window.location.href).toString();
+}
+
+export function resolveTileTemplateUrl(templatePath: string | null): string | null {
+  if (!templatePath) return null;
+  if (/^https?:\/\//i.test(templatePath)) {
+    return templatePath;
+  }
+  const clean = templatePath.replace(/^\.?\//, '');
+  if (RAW_DATA_BASE && /^https?:\/\//i.test(RAW_DATA_BASE)) {
+    const subPath = clean.replace(/^data\//, '');
+    return `${RAW_DATA_BASE}/${subPath}`;
+  }
+  const base = new URL('./', window.location.href).toString().replace(/\/+$/, '');
+  return `${base}/${clean}`;
 }
 
 export function validateCatalogPayload(raw: unknown): GeoportalCatalog {
@@ -33,9 +58,10 @@ export function validateCatalogPayload(raw: unknown): GeoportalCatalog {
 }
 
 export async function fetchCatalog(): Promise<GeoportalCatalog> {
-  const res = await fetch(CATALOG_URL, { cache: 'no-store' });
+  const url = CUSTOM_CATALOG_URL || resolvePublicAssetUrl('data/catalog.json');
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) {
-    throw new Error(`Falha ao carregar catálogo (${res.status}): ${CATALOG_URL}`);
+    throw new Error(`Falha ao carregar catálogo (${res.status}): ${url}`);
   }
   const json = await res.json();
   return validateCatalogPayload(json);
@@ -43,7 +69,8 @@ export async function fetchCatalog(): Promise<GeoportalCatalog> {
 
 export async function fetchSyncLog(): Promise<SyncLogEntry[]> {
   try {
-    const res = await fetch(SYNC_LOG_URL, { cache: 'no-store' });
+    const url = resolvePublicAssetUrl('data/sync_log.json');
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) return [];
     const json = await res.json();
     return Array.isArray(json) ? (json as SyncLogEntry[]) : [];

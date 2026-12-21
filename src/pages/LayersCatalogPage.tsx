@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Download, CheckCircle2, Clock, Layers } from 'lucide-react';
 import type { GeoportalCatalog } from '../types/catalog';
 import { formatAreaM2, formatBytes, formatDateBR, formatMeters } from '../utils/formatters';
+import { resolvePublicAssetUrl } from '../services/catalogService';
 
 interface LayersCatalogPageProps {
   catalog: GeoportalCatalog;
@@ -118,7 +119,7 @@ export const LayersCatalogPage: React.FC<LayersCatalogPageProps> = ({ catalog })
                   </td>
                   <td className="px-4 py-3 text-right">
                     <a
-                      href={`./${l.arquivo_geojson}`}
+                      href={resolvePublicAssetUrl(l.arquivo_geojson)}
                       download={`${l.id}.geojson`}
                       className="inline-flex items-center gap-1 rounded-md border border-gis-border bg-gis-surface px-2.5 py-1 text-[11px] font-medium text-sky-300 hover:bg-slate-800"
                     >

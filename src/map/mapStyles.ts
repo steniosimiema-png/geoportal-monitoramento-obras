@@ -1,6 +1,6 @@
 import type { StyleSpecification } from 'maplibre-gl';
 import type { RasterPeriodItem, VectorLayerItem } from '../types/catalog';
-import { resolvePublicAssetUrl } from '../services/catalogService';
+import { resolvePublicAssetUrl, resolveTileTemplateUrl } from '../services/catalogService';
 
 export type BasemapId = 'satellite' | 'streets';
 export type RasterRenderMode = 'tiles' | 'preview';
@@ -44,10 +44,7 @@ export function createBaseStyle(initialBasemap: BasemapId = 'satellite'): StyleS
 }
 
 export function buildTileTemplateUrl(period: RasterPeriodItem): string | null {
-  if (!period.tiles_url_template) return null;
-  const base = new URL('./', window.location.href).toString().replace(/\/+$/, '');
-  const clean = period.tiles_url_template.replace(/^\/+/, '');
-  return `${base}/${clean}`;
+  return resolveTileTemplateUrl(period.tiles_url_template);
 }
 
 export function addPeriodRasterToMap(

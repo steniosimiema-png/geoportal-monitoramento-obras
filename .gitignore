@@ -40,6 +40,7 @@ public/tiles/
 public/rasters/
 public/data/tiles/
 public/data/rasters/
+release_public/
 tests/spatial_validation/data/*.png
 tests/spatial_validation/data/*.webp
 tests/spatial_validation/data/*.wld
