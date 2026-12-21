@@ -1,4 +1,4 @@
-import type { GeoportalCatalog } from '../types/catalog';
+import type { GeoportalCatalog, RasterPeriodItem } from '../types/catalog';
 
 export interface SyncLogEntry {
   timestamp: string;
@@ -10,12 +10,30 @@ export interface SyncLogEntry {
   origem: string;
 }
 
-/**
- * Base URL configurável para distribuição pública de dados (ex.: Cloudflare R2,
- * GCS Bucket público ou pasta local ./data em desenvolvimento).
- */
 const RAW_DATA_BASE = (import.meta.env.VITE_PUBLIC_DATA_BASE_URL || '').trim().replace(/\/+$/, '');
 const CUSTOM_CATALOG_URL = (import.meta.env.VITE_CATALOG_URL || '').trim();
+const DEFAULT_RASTER_ENV = (import.meta.env.VITE_DEFAULT_RASTER_MODE || '').trim().toLowerCase();
+
+function getAppBaseUrl(): URL {
+  const base = import.meta.env.BASE_URL || './';
+  if (base.startsWith('/')) {
+    const normalized = base.endsWith('/') ? base : `${base}/`;
+    return new URL(normalized, window.location.origin);
+  }
+  const href = window.location.href.split(/[?#]/)[0];
+  const withSlash = href.endsWith('/') || /\.[a-z0-9]+$/i.test(href) ? href : `${href}/`;
+  return new URL('./', withSlash);
+}
+
+export function getDefaultRasterMode(): 'tiles' | 'preview' {
+  if (DEFAULT_RASTER_ENV === 'preview') return 'preview';
+  if (DEFAULT_RASTER_ENV === 'tiles') return 'tiles';
+  return 'tiles';
+}
+
+export function getBestPreviewPath(period: RasterPeriodItem): string | null {
+  return period.web_preview_webp_url || period.web_preview_url || null;
+}
 
 export function resolvePublicAssetUrl(relativePath: string): string {
   if (/^https?:\/\//i.test(relativePath)) {
@@ -23,13 +41,12 @@ export function resolvePublicAssetUrl(relativePath: string): string {
   }
   const clean = relativePath.replace(/^\.?\//, '');
 
-  // Se houver base externa configurada (ex.: https://pub-xxx.r2.dev ou https://cdn.exemplo.com/data)
   if (RAW_DATA_BASE && /^https?:\/\//i.test(RAW_DATA_BASE)) {
     const subPath = clean.replace(/^data\//, '');
     return `${RAW_DATA_BASE}/${subPath}`;
   }
 
-  return new URL(`./${clean}`, window.location.href).toString();
+  return new URL(clean, getAppBaseUrl()).toString();
 }
 
 export function resolveTileTemplateUrl(templatePath: string | null): string | null {
@@ -42,7 +59,7 @@ export function resolveTileTemplateUrl(templatePath: string | null): string | nu
     const subPath = clean.replace(/^data\//, '');
     return `${RAW_DATA_BASE}/${subPath}`;
   }
-  const base = new URL('./', window.location.href).toString().replace(/\/+$/, '');
+  const base = getAppBaseUrl().toString().replace(/\/+$/, '');
   return `${base}/${clean}`;
 }
 

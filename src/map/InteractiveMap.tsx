@@ -14,6 +14,7 @@ import {
 import { LayerPanel } from '../layers/LayerPanel';
 import { TimelineBar } from '../timeline/TimelineBar';
 import { formatDateBR, formatQuinzenaLabel } from '../utils/formatters';
+import { getDefaultRasterMode } from '../services/catalogService';
 
 interface InteractiveMapProps {
   catalog: GeoportalCatalog;
@@ -32,7 +33,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
   const clickableLayersRef = useRef<string[]>([]);
 
   const [basemap, setBasemap] = useState<BasemapId>('satellite');
-  const [renderMode, setRenderMode] = useState<RasterRenderMode>('tiles');
+  const [renderMode, setRenderMode] = useState<RasterRenderMode>(() => getDefaultRasterMode());
   const [orthoVisible, setOrthoVisible] = useState(true);
   const [orthoOpacity, setOrthoOpacity] = useState(95);
   const [panelOpen, setPanelOpen] = useState(true);
@@ -294,7 +295,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
                       : 'border-gis-border bg-gis-bg text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  Web PNG (2048px)
+                  WebP / PNG (2048px)
                 </button>
               </div>
             </div>

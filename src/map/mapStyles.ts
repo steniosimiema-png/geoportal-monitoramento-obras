@@ -1,6 +1,10 @@
 import type { StyleSpecification } from 'maplibre-gl';
 import type { RasterPeriodItem, VectorLayerItem } from '../types/catalog';
-import { resolvePublicAssetUrl, resolveTileTemplateUrl } from '../services/catalogService';
+import {
+  getBestPreviewPath,
+  resolvePublicAssetUrl,
+  resolveTileTemplateUrl,
+} from '../services/catalogService';
 
 export type BasemapId = 'satellite' | 'streets';
 export type RasterRenderMode = 'tiles' | 'preview';
@@ -64,6 +68,7 @@ export function addPeriodRasterToMap(
   if (map.getSource(sourceId)) map.removeSource(sourceId);
 
   const tileUrl = buildTileTemplateUrl(period);
+  const previewPath = getBestPreviewPath(period);
   if (mode === 'tiles' && tileUrl && period.tiles_zoom_range) {
     map.addSource(sourceId, {
       type: 'raster',
@@ -73,10 +78,10 @@ export function addPeriodRasterToMap(
       minzoom: period.tiles_zoom_range[0],
       maxzoom: period.tiles_zoom_range[1],
     });
-  } else if (period.web_preview_url) {
+  } else if (previewPath) {
     map.addSource(sourceId, {
       type: 'image',
-      url: resolvePublicAssetUrl(period.web_preview_url),
+      url: resolvePublicAssetUrl(previewPath),
       coordinates: period.maplibre_coordinates,
     });
   } else {

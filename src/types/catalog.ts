@@ -42,6 +42,8 @@ export interface RasterPeriodItem {
   caminho_arquivo: string;
   arquivo_auxiliar: string | null;
   web_preview_url: string | null;
+  web_preview_webp_url?: string | null;
+  tamanho_web_webp_bytes?: number;
   tiles_url_template: string | null;
   tiles_zoom_range: [number, number] | null;
   tiles_count: number;

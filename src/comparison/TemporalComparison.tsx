@@ -18,6 +18,7 @@ import {
   setVectorLayerVisibility,
 } from '../map/mapStyles';
 import { formatAreaM2, formatDateBR, formatMeters, formatQuinzenaLabel } from '../utils/formatters';
+import { getDefaultRasterMode } from '../services/catalogService';
 
 type ComparisonMode = 'swipe' | 'side-by-side' | 'opacity' | 'vectors';
 
@@ -64,6 +65,7 @@ export const TemporalComparison: React.FC<TemporalComparisonProps> = ({
   const periodB: RasterPeriodItem =
     periods.find((p) => p.id === periodBId) ?? periods[periods.length - 1];
 
+  const rasterMode = getDefaultRasterMode();
   const isDualMap = mode === 'swipe' || mode === 'side-by-side';
 
   // Mount & synchronize MapLibre instance(s) whenever mode switches between single and dual
@@ -92,7 +94,7 @@ export const TemporalComparison: React.FC<TemporalComparisonProps> = ({
       addPeriodRasterToMap(mapA, periodA, {
         sourceId: 'cmp-ortho-a',
         layerId: 'cmp-ortho-a-layer',
-        mode: 'tiles',
+        mode: rasterMode,
         visible: true,
         opacity: 1,
         beforeId: firstVec,
@@ -101,7 +103,7 @@ export const TemporalComparison: React.FC<TemporalComparisonProps> = ({
         addPeriodRasterToMap(mapA, periodB, {
           sourceId: 'cmp-ortho-b',
           layerId: 'cmp-ortho-b-layer',
-          mode: 'tiles',
+          mode: rasterMode,
           visible: true,
           opacity: mode === 'opacity' ? opacityB / 100 : 0.85,
           beforeId: firstVec,
@@ -141,7 +143,7 @@ export const TemporalComparison: React.FC<TemporalComparisonProps> = ({
         addPeriodRasterToMap(mapB, periodB, {
           sourceId: 'cmp-ortho-b',
           layerId: 'cmp-ortho-b-layer',
-          mode: 'tiles',
+          mode: rasterMode,
           visible: true,
           opacity: 1,
           beforeId: firstVecB,
@@ -195,7 +197,7 @@ export const TemporalComparison: React.FC<TemporalComparisonProps> = ({
     addPeriodRasterToMap(mapA, periodA, {
       sourceId: 'cmp-ortho-a',
       layerId: 'cmp-ortho-a-layer',
-      mode: 'tiles',
+      mode: rasterMode,
       visible: true,
       opacity: 1,
       beforeId: firstVec,
@@ -212,7 +214,7 @@ export const TemporalComparison: React.FC<TemporalComparisonProps> = ({
     addPeriodRasterToMap(targetMap, periodB, {
       sourceId: 'cmp-ortho-b',
       layerId: 'cmp-ortho-b-layer',
-      mode: 'tiles',
+      mode: rasterMode,
       visible: true,
       opacity: isDualMap ? 1 : mode === 'opacity' ? opacityB / 100 : 0.85,
       beforeId: firstVec,

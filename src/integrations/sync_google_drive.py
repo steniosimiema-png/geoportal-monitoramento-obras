@@ -153,6 +153,10 @@ def main():
         "--out",
         str(args.out),
     ]
+    webp_cmd = [
+        sys.executable,
+        str(GEOPROC_DIR / "generate_webp_previews.py"),
+    ]
     catalog_cmd = [
         sys.executable,
         str(GEOPROC_DIR / "build_catalog.py"),
@@ -161,9 +165,10 @@ def main():
     ]
 
     for label, cmd in [
-        ("1/4 Processamento Raster (GDAL)", raster_cmd),
-        ("2/4 Validação Vetorial GeoJSON (OGR)", vector_cmd),
-        ("3/4 Reconstrução do Catálogo", catalog_cmd),
+        ("1/5 Processamento Raster (GDAL)", raster_cmd),
+        ("2/5 Geração de Overlays WebP (GitHub Pages)", webp_cmd),
+        ("3/5 Validação Vetorial GeoJSON (OGR)", vector_cmd),
+        ("4/5 Reconstrução do Catálogo", catalog_cmd),
     ]:
         print(f"\n--- {label} ---")
         res = subprocess.run(cmd)

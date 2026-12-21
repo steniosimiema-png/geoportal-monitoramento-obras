@@ -24,7 +24,7 @@
       "area_aprox_ha": 9.05,
       "alinhamento_valido": true
     },
-    "ultima_sincronizacao": "2026-12-20T21:22:28.964708+00:00",
+    "ultima_sincronizacao": "2026-12-21T02:04:09.535806+00:00",
     "indicadores_geometria": {
       "area_levantamento_m2": 67282.06,
       "area_lote_02_m2": 13177.46,
@@ -99,7 +99,9 @@
       "tiles_count": 108,
       "status_validacao": "validado",
       "data_sincronizacao": "2026-12-20T21:19:59.260823+00:00",
-      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.61 cm/px). PNG original sem georreferenciamento, validado contra GeoTIFF de dimensões idênticas."
+      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.61 cm/px). PNG original sem georreferenciamento, validado contra GeoTIFF de dimensões idênticas.",
+      "web_preview_webp_url": "data/previews/ortomosaico_2026-10-21.webp",
+      "tamanho_web_webp_bytes": 584260
     },
     {
       "id": "2026-11-05",
@@ -163,7 +165,9 @@
       "tiles_count": 116,
       "status_validacao": "validado",
       "data_sincronizacao": "2026-12-20T21:20:07.508598+00:00",
-      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.75 cm/px). Sem ortomosaico PNG na pasta; gerado derivado web diretamente do GeoTIFF oficial."
+      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.75 cm/px). Sem ortomosaico PNG na pasta; gerado derivado web diretamente do GeoTIFF oficial.",
+      "web_preview_webp_url": "data/previews/ortomosaico_2026-11-05.webp",
+      "tamanho_web_webp_bytes": 545332
     },
     {
       "id": "2026-11-23",
@@ -227,7 +231,9 @@
       "tiles_count": 111,
       "status_validacao": "validado",
       "data_sincronizacao": "2026-12-20T21:20:15.484315+00:00",
-      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.66 cm/px). PNG original sem georreferenciamento, validado contra GeoTIFF de dimensões idênticas."
+      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.66 cm/px). PNG original sem georreferenciamento, validado contra GeoTIFF de dimensões idênticas.",
+      "web_preview_webp_url": "data/previews/ortomosaico_2026-11-23.webp",
+      "tamanho_web_webp_bytes": 546086
     },
     {
       "id": "2026-12-04",
@@ -291,7 +297,9 @@
       "tiles_count": 110,
       "status_validacao": "validado",
       "data_sincronizacao": "2026-12-20T21:20:42.190337+00:00",
-      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.60 cm/px). Divergência dimensional: 2026-12-04/Ortofoto/Assis04122026.png (13659x10487 px, sem georreferenciamento) difere do GeoTIFF oficial 2026-12-04/ortofoto_final.tif (13765x10625 px). PNG preservado no Drive; utilizado GeoTIFF oficial para evitar deslocamento."
+      "observacoes": "Ortomosaico canônico EPSG:31982 (GSD 2.60 cm/px). Divergência dimensional: 2026-12-04/Ortofoto/Assis04122026.png (13659x10487 px, sem georreferenciamento) difere do GeoTIFF oficial 2026-12-04/ortofoto_final.tif (13765x10625 px). PNG preservado no Drive; utilizado GeoTIFF oficial para evitar deslocamento.",
+      "web_preview_webp_url": "data/previews/ortomosaico_2026-12-04.webp",
+      "tamanho_web_webp_bytes": 615740
     }
   ],
   "camadas_vetoriais": [

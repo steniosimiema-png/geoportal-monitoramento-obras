@@ -30,10 +30,12 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
-      - name: Build de produção
+      - name: Build de produção para GitHub Pages
         env:
+          VITE_BASE_PATH: /geoportal-monitoramento-obras/
           VITE_PUBLIC_DATA_BASE_URL: ${{ vars.VITE_PUBLIC_DATA_BASE_URL }}
           VITE_CATALOG_URL: ${{ vars.VITE_CATALOG_URL }}
+          VITE_DEFAULT_RASTER_MODE: ${{ vars.VITE_PUBLIC_DATA_BASE_URL != '' && 'tiles' || 'preview' }}
         run: npm run build
 
       - name: Upload artefato Pages
